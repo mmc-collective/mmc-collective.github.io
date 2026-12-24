@@ -715,13 +715,14 @@ function drawInfo() {
 // ---------- 화면 이동 ----------
 // #archive  #commissioned  #info  #작품  그리고 #open-02: 02가 공개되는 장면 미리 보기
 function go(id) { if (location.hash.slice(1) === id) route(); else location.hash = id; }
+let shown = '';
 function route() {
-  const id = location.hash.slice(1) || 'archive', w = [...WORKS, ...EARLIER].find((x) => x.id === id);
+  const id = shown = location.hash.slice(1) || 'archive', w = [...WORKS, ...EARLIER].find((x) => x.id === id);
   if (current === 'main') kept = scrollY;
   const from = current;
   over = false; active = 0;
   clearInterval(ticker);
-  if (unwall) { unwall(); unwall = null; }
+  if (unwall) { const off = unwall; unwall = null; try { off(); } catch (e) { console.warn(e); } } // 정리하다 오류가 나도 화면은 바뀌어야 한다
   const isGaa = id === 'ga-a', isVoid = id === 'void-function', isSeoul = id === 'hitchhiker', isLost = id === 'beyond-the-mechanism', isPop = id === 'conflict-of-expression', isDna = id === 'union-art-fair';
   page.classList.toggle('sub', !isGaa && !isVoid && !isSeoul && !isLost && !isPop && !isDna && (!!w || id === 'info'));
   document.body.classList.toggle('gaa', isGaa); document.body.classList.toggle('stone', isVoid); document.body.classList.toggle('seoul', isSeoul); document.body.classList.toggle('lost', isLost); document.body.classList.toggle('pop', isPop); document.body.classList.toggle('gene', isDna);
@@ -745,7 +746,12 @@ function route() {
   document.title = 'MMC 인어살인사건';
   scrollTo(0, from === 'sub' && same ? kept : 0);
 }
+// 첫 화면에도 #archive를 붙여 둔다. 주소에 #이 없으면 뒤로 가기가 페이지를 새로 불러오는 브라우저가 있다
+if (!location.hash) try { history.replaceState(null, '', '#archive'); } catch (e) {}
 addEventListener('hashchange', route);
+// hashchange가 빠지는 브라우저 대비: 주소와 화면이 다르면 맞춘다
+const sync = () => setTimeout(() => { if ((location.hash.slice(1) || 'archive') !== shown) route(); }, 80);
+addEventListener('popstate', sync); addEventListener('pageshow', sync);
 addEventListener('scroll', () => { track(); placeArrow(); }, { passive: true });
 addEventListener('resize', placeArrow);
 if (document.fonts) document.fonts.addEventListener('loadingdone', () => dispatchEvent(new Event('resize'))); // 늦게 도착한 글씨체에 맞춰 다시 잰다
