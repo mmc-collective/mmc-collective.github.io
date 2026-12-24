@@ -406,3 +406,4 @@ body.seoul{background:#a9a4e2}.seoul #page>header,.seoul #page>footer{display:no
 @media (max-width:820px){.dn-read{display:none}.dn h1{flex-direction:column;align-items:stretch;gap:8px;font-size:28px}.dn h1>span+span{font-size:18px}.dn-talk{padding-left:20px;padding-right:20px}.dn-video{min-height:90vh}.dn-wall{gap:22vh 12px;padding:16vh 20px 30vh}.dn .dn-ph:nth-child(odd){grid-column:1/11}.dn .dn-ph:nth-child(even){grid-column:4/13}.dn .dn-top nav{gap:16px}}
 .gene #page>header,.gene #page>footer{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sign.go{font-size:18px}
